@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: plandestination
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: plandestination-data
+      mountPath: /data
+      sizeGB: 1
